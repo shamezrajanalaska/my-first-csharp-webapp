@@ -1,0 +1,37 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">My first C# app</h1>
+    <p class="lead">I built this using C# in Codespaces</p>
+</div>
+
+<div class="mt-4">
+
+    <form method="post" class="mb-4">
+        <input asp-for="UserName" class="form-control mb-2" />
+        <button type="submit" class="btn btn-primary">Add Name</button>
+    </form>
+
+    <p>@Model.Message</p>
+
+    <h3>Names entered:</h3>
+    <ul>
+        @for (int i = 0; i < Model.Names.Count; i++)
+        {
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>@Model.Names[i].Name</span>
+
+                <form method="post" asp-page-handler="Delete" style="margin:0;">
+                    <input type="hidden" name="index" value="@i" />
+                    <button type="submit" class="btn btn-danger btn-sm">
+                        Delete
+                    </button>
+                </form>
+            </li>
+        }
+    </ul>
+</div>
